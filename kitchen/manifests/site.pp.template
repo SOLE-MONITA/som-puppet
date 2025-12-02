@@ -1,0 +1,14 @@
+node /^manager/ {
+  class { 'som::manager':}
+}
+node /^agent/ {
+  class { 'som::agent':
+        som_register_endpoint => 'manager_ip',
+        som_reporting_endpoint => 'manager_ip',
+  }
+}
+
+node default {
+  notify { 'This node did not match any of the listed definitions': }
+}
+

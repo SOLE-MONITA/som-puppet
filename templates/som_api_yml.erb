@@ -1,0 +1,47 @@
+#
+# Som API configuration file
+# Copyright (C) 2015, Som Inc.
+#
+host: <%= @som_api_host %>
+port: <%= @som_api_port %>
+# Advanced configuration
+https:
+  enabled: <%= @som_api_https_enabled %>
+  key: <%= @som_api_https_key %>
+  cert: <%= @som_api_https_cert %>
+  use_ca: <%= @som_api_https_use_ca %>
+  ca: <%= @som_api_https_ca %>
+  ssl_protocol: <%= @som_api_ssl_protocol %>
+  ssl_ciphers: <%= @som_api_ssl_ciphers %>
+# Logging configuration
+# Values for API log level: disabled, info, warning, error, debug, debug2 (each level includes the previous level).
+logs:
+  level: <%= @som_api_logs_level %>
+# Cross-origin resource sharing: https://github.com/aio-libs/aiohttp-cors#usage
+cors:
+  enabled: <%= @som_api_cors_enabled %>
+  source_route: <%= @som_api_cors_source_route %>
+  expose_headers: <%= @som_api_cors_expose_headers %>
+  allow_headers: <%= @som_api_cors_allow_headers %>
+  allow_credentials: <%= @som_api_cors_allow_credentials %>
+# Access parameters
+access:
+  max_login_attempts: <%= @som_api_access_max_login_attempts %>
+  block_time: <%= @som_api_access_block_time %>
+  max_request_per_minute: <%= @som_api_access_max_request_per_minute %>
+# Drop privileges (Run as ossec user)
+drop_privileges: <%= @som_api_drop_privileges %>
+# Enable features under development
+experimental_features: <%= @som_api_experimental_features %>
+# Enable remote commands
+upload_configuration:
+  remote_commands:
+    localfile:
+      allow: <%= @remote_commands_localfile %>
+      exceptions: <%= @remote_commands_localfile_exceptions %>
+    wodle_command:
+      allow: <%= @remote_commands_wodle %>
+      exceptions: []
+  limits:
+    eps:
+      allow: <%= @limits_eps %>

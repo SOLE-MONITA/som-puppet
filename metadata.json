@@ -1,0 +1,138 @@
+{
+  "name": "som-som",
+  "version": "5.0.0",
+  "author": "SOM",
+  "summary": "Install and configure Som-HIDS client and server",
+  "license": "Apache-2.0",
+  "source": "https://github.com/som/som-puppet",
+  "project_page": "https://github.com/som/som-puppet",
+  "issues_url": "https://github.com/som/som-puppet/issues",
+  "dependencies": [
+    {
+      "name": "puppetlabs/stdlib",
+      "version_requirement": ">= 4.13.0 < 9.7.0"
+    },
+    {
+      "name": "puppetlabs/concat",
+      "version_requirement": ">= 1.0.0 < 9.1.0"
+    },
+    {
+      "name": "puppetlabs/apt",
+      "version_requirement": ">= 2.0.0 < 11.0.0"
+    },
+    {
+      "name": "puppet/selinux",
+      "version_requirement": ">= 0.8.0 < 5.0.0"
+    },
+    {
+      "name": "puppet/nodejs",
+      "version_requirement": ">= 3.0.0 < 11.0.0"
+    },
+    {
+      "name": "puppetlabs/firewall",
+      "version_requirement": ">= 1.7.0 < 8.2.0"
+    },
+    {
+      "name": "puppetlabs/powershell",
+      "version_requirement": ">= 2.0.0 < 6.0.2"
+    },
+    {
+      "name": "puppet/zypprepo",
+      "version_requirement": "= 5.0.0"
+    },
+    {
+      "name": "puppet/archive",
+      "version_requirement": ">= 0.4.8 < 8.1.0"
+    }
+  ],
+  "operatingsystem_support": [
+    {
+      "operatingsystem": "Windows",
+      "operatingsystemrelease": [
+        "Server 2003 R2",
+        "Server 2008 R2",
+        "Server 2012",
+        "Server 2016",
+        "Server 2012 R2",
+        "Windows 2008",
+        "Windows 10"
+      ]
+    },
+    {
+      "operatingsystem": "CentOS",
+      "operatingsystemrelease": [
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "operatingsystem": "RedHat",
+      "operatingsystemrelease": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "operatingsystem": "Rocky",
+      "operatingsystemrelease": [
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "operatingsystem": "Fedora",
+      "operatingsystemrelease": [
+        "22",
+        "23",
+        "24",
+        "25"
+      ]
+    },
+    {
+      "operatingsystem": "Ubuntu",
+      "operatingsystemrelease": [
+        "Precise",
+        "Trusty",
+        "Vivid",
+        "Wily",
+        "Xenial",
+        "Yakketi",
+        "Bionic",
+        "focal",
+        "jammy"
+      ]
+    },
+    {
+      "operatingsystem": "Debian",
+      "operatingsystemrelease": [
+        "Wheezy",
+        "Jessie",
+        "Stretch",
+        "buster",
+        "bullseye",
+        "bookworm",
+        "trixie"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "name": "puppet",
+      "version_requirement": ">= 6.0.0 < 7.0.0"
+    }
+  ],
+  "tags": [
+    "ossec",
+    "hids",
+    "5.0.0",
+    "som"
+  ],
+  "pdk-version": "1.14.1",
+  "template-url": "pdk-default#1.10.0",
+  "template-ref": "1.10.0-0-gbba9ac3"
+}

@@ -1,0 +1,112 @@
+runs:
+  using: "composite"
+  steps:
+    - name: Wait for start Som Cluster
+      shell: bash
+      run: sleep 120
+
+    - name: Check Som indexer start
+      shell: bash
+      run: |
+        status_green="`curl -XGET "https://0.0.0.0:9200/_cluster/health" -u admin:admin -k -s | grep green | wc -l`"
+        if [[ $status_green -eq 1 ]]; then
+          curl -XGET "https://0.0.0.0:9200/_cluster/health" -u admin:admin -k -s
+        else
+          curl -XGET "https://0.0.0.0:9200/_cluster/health" -u admin:admin -k -s
+          exit 1
+        fi
+        status_index="`curl -XGET "https://0.0.0.0:9200/_cat/indices" -u admin:admin -k -s | wc -l`"
+        status_index_green="`curl -XGET "https://0.0.0.0:9200/_cat/indices" -u admin:admin -k -s | grep "green" | wc -l`"
+        if [[ $status_index_green -eq $status_index ]]; then
+          curl -XGET "https://0.0.0.0:9200/_cat/indices" -u admin:admin -k -s
+        else
+          curl -XGET "https://0.0.0.0:9200/_cat/indices" -u admin:admin -k -s
+          exit 1
+        fi
+
+    - name: Check Som indexer nodes
+      shell: bash
+      run: |
+        nodes="`curl -XGET "https://0.0.0.0:9200/_cat/nodes" -u admin:admin -k -s | wc -l`"
+        if [[ $nodes -eq 1 ]]; then
+          echo "Som indexer nodes: ${nodes}"
+        else
+          echo "Som indexer nodes: ${nodes}"
+          exit 1
+        fi
+
+    - name: Check documents into som-alerts index
+      shell: bash
+      run: |
+        docs="`curl -XGET "https://0.0.0.0:9200/som-alerts*/_count" -u admin:admin -k -s | jq -r ".count"`"
+        if [[ $docs -gt 100 ]]; then
+          echo "som-alerts index documents: ${docs}"
+        else
+          echo "som-alerts index documents: ${docs}"
+          exit 1
+        fi
+
+    - name: Check Som templates
+      shell: bash
+      run: |
+        qty_templates="`curl -XGET "https://0.0.0.0:9200/_cat/templates" -u admin:admin -k -s | grep -P "som|som-agent|som-statistics" | wc -l`"
+        templates="`curl -XGET "https://0.0.0.0:9200/_cat/templates" -u admin:admin -k -s | grep -P "som|som-agent|som-statistics"`"
+        if [[ $qty_templates -gt 3 ]]; then
+          echo "som templates:"
+          echo "${templates}"
+        else
+          echo "som templates:"
+          echo "${templates}"
+          exit 1
+        fi
+
+    - name: Check Som manager start
+      shell: bash
+      run: |
+        services="`curl -k -s -X GET "https://0.0.0.0:55000/manager/status?pretty=true" -H  "Authorization: Bearer ${{env.TOKEN}}" | jq -r .data.affected_items | grep running | wc -l`"
+        if [[ $services -gt 9 ]]; then
+          echo "Som Manager Services: ${services}"
+          echo "OK"
+        else
+          echo "Som indexer nodes: ${nodes}"
+          curl -k -X GET "https://0.0.0.0:55000/manager/status?pretty=true" -H  "Authorization: Bearer ${{env.TOKEN}}" | jq -r .data.affected_items
+          exit 1
+        fi
+      env:
+        TOKEN: $(curl -s -u som-wui:som-wui -k -X GET "https://0.0.0.0:55000/security/user/authenticate?raw=true")
+
+    - name: Check Som dashboard service URL
+      shell: bash
+      run: |
+        status=$(curl -XGET --silent  https://0.0.0.0:443/app/status -k -u admin:admin -I -s | grep -E "^HTTP" | awk  '{print $2}')
+        if [[ $status -eq 200 ]]; then
+          echo "Som dashboard status: ${status}"
+        else
+          echo "Som dashboard status: ${status}"
+          exit 1
+        fi
+
+    - name: Check Errors in ossec.log
+      shell: bash
+      run: |
+        log=$(sudo awk 'BEGIN{IGNORECASE=1} /ERROR|CRITICAL/' /var/ossec/logs/ossec.log)
+        if [[ -z "$log" ]]; then
+          echo "No errors in ossec.log"
+        else
+          echo "Errors in ossec.log:"
+          echo "${log}"
+          exit 1
+        fi
+
+    - name: Check Errors from filebeat
+      shell: bash
+      run: |
+        filebeatout=$(sudo filebeat test output)
+        filebeatstatus=$(echo "${filebeatout}" | grep -c OK)
+        if [[ filebeatstatus -eq 7 ]]; then
+          echo "No errors in filebeat"
+        else
+          echo "Errors in filebeat"
+          echo "${filebeatout}"
+          exit 1
+        fi
